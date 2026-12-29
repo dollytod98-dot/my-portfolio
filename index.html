@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>詹千潁｜個人作品集</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding-top: 68px;
+      background: #0f1220;
+      color: #e8eaf2;
+      font-family: "PingFang TC", "Microsoft JhengHei",
+        "Noto Sans TC", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: 36px;
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      color: #00d9c0;
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    .accent {
+      color: #00d9c0;
+    }
+
+    /* 首頁 Hero */
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1px solid #00d9c0;
+      border-radius: 30px;
+      color: #00d9c0;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero-subtitle {
+      font-size: 23px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero-description {
+      color: #b8bfd2;
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 11px 25px;
+      border-radius: 30px;
+      border: 1px solid #00d9c0;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #00d9c0;
+      color: #0f1220;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px #00d9c044;
+    }
+
+    .hero-image-area {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 350px;
+    }
+
+    .hero-image {
+      width: min(280px, 75%);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #00d9c0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 45px #00d9c044;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      border: 2px dashed #00d9c088;
+      border-radius: 50%;
+      animation: spin 18s linear infinite;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 30px;
+      animation: float 3s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .float-one {
+      top: 15px;
+      left: 12%;
+    }
+
+    .float-two {
+      bottom: 30px;
+      right: 8%;
+      animation-delay: 1s;
+    }
+
+    .float-three {
+      top: 45%;
+      right: 0;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* 數字亮點 */
+    .stats {
+      background: #181d33;
+      border-top: 1px solid #00d9c044;
+      border-bottom: 1px solid #00d9c044;
+      padding: 28px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      text-align: center;
+      gap: 20px;
+    }
+
+    .stat-number {
+      color: #00d9c0;
+      font-size: 38px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: #b8bfd2;
+    }
+
+    /* 關於我 */
+    .about-content {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .about-photo {
+      min-height: 420px;
+      border-radius: 22px;
+      border: 1px solid #00d9c055;
+      background: linear-gradient(135deg, #253653, #174b4b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 75px;
+      overflow: hidden;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-tag {
+      color: #00d9c0;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .about-text h2 {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .about-text > p {
+      color: #c2c8d8;
+      margin-bottom: 25px;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .about-card {
+      background: #181d33;
+      border: 1px solid #ffffff12;
+      padding: 18px;
+      border-radius: 14px;
+    }
+
+    .about-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .about-card h3 {
+      margin-bottom: 7px;
+      color: #00d9c0;
+      font-size: 16px;
+    }
+
+    .about-card p {
+      color: #b8bfd2;
+      font-size: 14px;
+    }
+
+    /* 作品展示 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      color: #25283a;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px #00000033;
+    }
+
+    .project-cover {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+    }
+
+    .cover-cloud {
+      background: linear-gradient(135deg, #6689e8, #a78bfa);
+    }
+
+    .cover-music {
+      background: linear-gradient(135deg, #211b38, #6545a4);
+    }
+
+    .cover-tea {
+      background: linear-gradient(135deg, #426b4c, #b29a65);
+    }
+
+    .project-info {
+      padding: 22px;
+    }
+
+    .project-info h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .project-info p {
+      color: #626879;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .project-tags span {
+      background: #e9f8f5;
+      color: #168b7d;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    /* 金句橫幅 */
+    .quote-banner {
+      position: relative;
+      height: 65vh;
+      min-height: 450px;
+      max-height: 750px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .quote-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .quote-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 15, 28, 0.92),
+        rgba(10, 15, 28, 0.5),
+        transparent
+      );
+    }
+
+    .quote-content {
+      position: relative;
+      z-index: 1;
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    .quote-content blockquote {
+      max-width: 600px;
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.6;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .quote-author {
+      margin-top: 20px;
+      color: #00d9c0;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* 生活照片 */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .photo-card {
+      text-align: center;
+    }
+
+    .photo-frame {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #181d33;
+      border: 1px solid #00d9c044;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.06);
+    }
+
+    .photo-caption {
+      margin-top: 14px;
+      color: #e8eaf2;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* 技能 */
+    .skills-container {
+      max-width: 850px;
+      margin: auto;
+      padding: 35px;
+      background: #181d33;
+      border: 1px solid #00d9c044;
+      border-radius: 20px;
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 35px;
+    }
+
+    .skill-heading {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-weight: bold;
+    }
+
+    .skill-percent {
+      color: #00d9c0;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 10px;
+      background: #30364d;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      width: 0;
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #00a994, #00d9c0);
+      transition: width 1.2s ease;
+    }
+
+    /* 聯絡區塊 */
+    .contact-section {
+      text-align: center;
+      background: linear-gradient(135deg, #202943, #183b43);
+      border-top: 1px solid #00d9c044;
+    }
+
+    .contact-description {
+      color: #c5ccdc;
+      margin: 0 auto 25px;
+    }
+
+    .contact-email-button {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 32px;
+      background: #00d9c0;
+      color: #0f1220;
+      font-weight: bold;
+      font-size: 16px;
+      box-shadow: 0 8px 24px #00d9c033;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-email-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px #00d9c055;
+    }
+
+    .contact-email-address {
+      margin-top: 16px;
+      margin-bottom: 0;
+      color: #b8bfd2;
+      overflow-wrap: anywhere;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: #c5ccdc;
+      background: #0a0d18;
+      border-top: 1px solid #00d9c033;
+      font-size: 13px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .back-to-top {
+      color: #00d9c0;
+      transition: color 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      color: #ffffff;
+    }
+
+    /* 固定導航欄 */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 1000;
+      background: rgba(15, 18, 32, 0.96);
+      border-bottom: 1px solid #00d9c044;
+      box-shadow: 0 4px 18px #00000022;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      width: min(1100px, 90%);
+      height: 100%;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      color: #00d9c0;
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      color: #e8eaf2;
+      font-weight: bold;
+      padding: 8px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #00d9c0;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #00d9c055;
+      border-radius: 10px;
+      background: #181d33;
+      color: #00d9c0;
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* RWD */
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        display: flex;
+        flex-direction: column-reverse;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-content {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 5% 14px;
+        background: rgba(15, 18, 32, 0.98);
+        border-bottom: 1px solid #00d9c044;
+        box-shadow: 0 12px 20px #00000033;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease,
+          visibility 0.25s ease;
+      }
+
+      .nav-links.is-open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        padding: 11px 8px;
+        border-bottom: 1px solid #ffffff0d;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 29px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-image-area {
+        min-height: 290px;
+      }
+
+      .hero-image {
+        width: 210px;
+      }
+
+      .orbit {
+        width: 250px;
+        height: 250px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        min-height: 280px;
+      }
+
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card:last-child {
+        grid-column: auto;
+      }
+
+      .quote-banner {
+        height: 65vh;
+        min-height: 430px;
+        max-height: 600px;
+        align-items: flex-end;
+        padding-bottom: 45px;
+      }
+
+      .quote-banner::after {
+        background: linear-gradient(
+          0deg,
+          rgba(10, 15, 28, 0.92),
+          rgba(10, 15, 28, 0.35),
+          transparent
+        );
+      }
+
+      .quote-content blockquote {
+        font-size: 27px;
+      }
+
+      .photos-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .skills-list {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-container {
+        padding: 25px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 固定導航欄 -->
+  <header class="site-nav" id="top">
+    <nav class="nav-inner" aria-label="主要導覽">
+      <a class="nav-logo" href="#home">詹千潁</a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >☰</button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">關於</a></li>
+        <li><a href="#projects">作品</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#contact">聯絡</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 首頁 Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <div class="welcome-badge">👋 歡迎來到我的作品集</div>
+
+        <h1>Hi, I'm <span class="accent">詹千潁</span></h1>
+
+        <div class="hero-subtitle">
+          喜愛 VTuber 的 6 年老粉
+        </div>
+
+        <p class="hero-description">
+          入坑 VTuber 6 年的熱血牡羊座大一生，
+          喜歡用網頁與簡報記錄生活與靈感！
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">聯絡我</a>
+          <a href="#projects" class="btn">看作品</a>
+        </div>
+      </div>
+
+      <div class="hero-image-area">
+        <div class="orbit"></div>
+        <span class="floating float-one">🎤</span>
+        <span class="floating float-two">💻</span>
+        <span class="floating float-three">♈</span>
+
+        <img
+          class="hero-image"
+          src="./11512315.png"
+          alt="詹千潁個人頭像"
+        >
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 數字亮點 -->
+  <div class="stats">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-number">3</div>
+        <div class="stat-label">完成作品</div>
+      </div>
+
+      <div>
+        <div class="stat-number">6</div>
+        <div class="stat-label">學會的程式軟體</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 關於我 -->
+  <section id="about">
+    <div class="container">
+
+      <div class="about-content">
+
+        <div class="about-photo">
+          📷
+        </div>
+
+        <div class="about-text">
+          <div class="about-tag">關於我!</div>
+          <h2>關於我</h2>
+
+          <p>
+            你好！我是詹千潁，目前就讀於僑光科技大學一年級，
+            是個行動派的牡羊座。我不僅是入坑 VTuber 滿 6 年的資深老粉，
+            平時也很喜歡唱歌與手作，享受把腦海中的創意化為實體的樂趣。
+            在數位創作上，我擅長 Suno 結合 AI 工具來製作簡報、
+            以及進行網頁設計。希望透過這個作品集，
+            記錄我在大學期間每一次將興趣與學習結合的成長軌跡！
+          </p>
+
+          <div class="about-cards">
+
+            <div class="about-card">
+              <h3>🔥 熱情</h3>
+              <p>
+                勇於嘗試新想法，滿好奇心與執行力。
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3>🎨 多元才藝</h3>
+              <p>
+                平時喜歡唱歌與手作，展現手工創作的細膩美感。
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3>💡 AI 協作與數位設計</h3>
+              <p>
+                擅長運用 AI 工具輔助文件處理、簡報製作與網頁設計，
+                讓創意發想更有效率地落地。
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品展示 -->
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>我的作品</h2>
+        <p>MY PORTFOLIO</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <a
+          class="project-card"
+          href="https://cloudbook-fdctnbju.manus.space"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="project-cover cover-cloud">☁️</div>
+
+          <div class="project-info">
+            <h3>雲海王國氣象魔法書</h3>
+            <p>
+              結合氣象知識與互動體驗的網頁學習遊戲，
+              在奇幻世界中探索天氣的奧秘。
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="project-card"
+          href="https://suno.com/s/l84jwS9Tkrl7tQ6P"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="project-cover cover-music">🎵</div>
+
+          <div class="project-info">
+            <h3>Suno AI 音樂創作</h3>
+            <p>
+              運用 Suno AI 探索音樂創作，
+              將靈感轉化為獨特的旋律與作品。
+            </p>
+
+            <div class="project-tags">
+              <span>AI</span>
+              <span>Music</span>
+              <span>Creative</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="project-card"
+          href="file:///D:/TEMP/Rar$EXa7200.1691.rartemp/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="project-cover cover-tea">🍵</div>
+
+          <div class="project-info">
+            <h3>茶之道</h3>
+            <p>
+              以茶文化為主題的網頁設計，
+              透過版面與視覺呈現茶的文化與特色。
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>Design</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 金句橫幅 -->
+  <section class="quote-banner">
+    <img
+      src="11512315-6.png"
+      alt="詹千潁的個人照片"
+    >
+
+    <div class="quote-content">
+      <blockquote>
+        充滿好奇心，發現新世界!
+      </blockquote>
+
+      <div class="quote-author">
+        —— 詹千潁
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活照片牆 -->
+  <section id="photos">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>生活照片</h2>
+        <p>MY LIFE MOMENTS</p>
+      </div>
+
+      <div class="photos-grid">
+
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img
+              src="11512315-1.png"
+              alt="手做茶體驗"
+            >
+          </div>
+          <p class="photo-caption">手做茶體驗</p>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img
+              src="11512315-5.png"
+              alt="戶外踏青"
+            >
+          </div>
+          <p class="photo-caption">戶外踏青</p>
+        </div>
+
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img
+              src="11512315-3.png"
+              alt="和同學討論"
+            >
+          </div>
+          <p class="photo-caption">和同學討論</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能展示 -->
+  <section id="skills">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>我的技能</h2>
+        <p>MY SKILLS</p>
+        <div style="color:#b8bfd2; margin-top:12px;">
+          持續學習新工具，讓創意與能力不斷成長。
+        </div>
+      </div>
+
+      <div class="skills-container">
+        <div class="skills-list">
+
+          <div class="skill-item">
+            <div class="skill-heading">
+              <span>Notebook</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-track">
+              <div
+                class="skill-progress"
+                data-progress="85"
+                role="progressbar"
+                aria-label="Notebook"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="85"
+              ></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-heading">
+              <span>VS Code</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-track">
+              <div
+                class="skill-progress"
+                data-progress="80"
+                role="progressbar"
+                aria-label="VS Code"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="80"
+              ></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-heading">
+              <span>Canva</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-track">
+              <div
+                class="skill-progress"
+                data-progress="90"
+                role="progressbar"
+                aria-label="Canva"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="90"
+              ></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-heading">
+              <span>Word</span>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-track">
+              <div
+                class="skill-progress"
+                data-progress="88"
+                role="progressbar"
+                aria-label="Word"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="88"
+              ></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-heading">
+              <span>PowerPoint</span>
+              <span class="skill-percent">82%</span>
+            </div>
+            <div class="skill-track">
+              <div
+                class="skill-progress"
+                data-progress="82"
+                role="progressbar"
+                aria-label="PowerPoint"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="82"
+              ></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-heading">
+              <span>Suno</span>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="skill-track">
+              <div
+                class="skill-progress"
+                data-progress="75"
+                role="progressbar"
+                aria-label="Suno"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="75"
+              ></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 聯絡我 -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>聯絡我</h2>
+        <p>CONTACT ME</p>
+      </div>
+
+      <p class="contact-description">
+        歡迎和我聯絡、交流作品
+      </p>
+
+      <a
+        class="contact-email-button"
+        href="mailto:d0llytod98@gmail.com"
+        aria-label="寄送 Email 給詹千潁"
+      >
+        <span aria-hidden="true">✉</span> 寄信給我
+      </a>
+
+      <p class="contact-email-address">
+        d0llytod98@gmail.com
+      </p>
+
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <div class="footer-content">
+      <p>© <span id="current-year">2026</span> 詹千潁</p>
+      <a class="back-to-top" href="#top">↑ 回到最上面</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* 技能進度條 */
+      const skillBars = document.querySelectorAll(".skill-progress");
+
+      /* 自動更新版權年份 */
+      const yearElement = document.getElementById("current-year");
+      yearElement.textContent = new Date().getFullYear();
+
+      /* 手機版漢堡選單 */
+      const navToggle = document.querySelector(".nav-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const navItems = document.querySelectorAll(".nav-links a");
+
+      function closeMenu() {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "開啟選單");
+        navToggle.textContent = "☰";
+      }
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("is-open");
+
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.setAttribute(
+          "aria-label",
+          isOpen ? "關閉選單" : "開啟選單"
+        );
+        navToggle.textContent = isOpen ? "×" : "☰";
+      });
+
+      navItems.forEach((item) => {
+        item.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          closeMenu();
+        }
+      });
+
+      /* 技能進度條動畫 */
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          skillBars.forEach((bar) => {
+            const value = Number(bar.dataset.progress);
+            const progress = Math.max(0, Math.min(100, value));
+
+            bar.style.width = progress + "%";
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
